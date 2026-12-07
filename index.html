@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111122" />
+    <title>Rock Paper Scissors — Camera Match</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rock Paper Scissors home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>PLAY<span class="brand-accent">GROUND</span></span>
+        </a>
+        <span class="game-label"><span class="live-dot"></span> CAMERA MODE</span>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <p class="eyebrow">THE ULTIMATE SHOWDOWN</p>
+        <h1 id="game-title">Rock Paper<br /><span>Scissors</span></h1>
+        <p class="subtitle">Show a move to your camera. The computer will play back.</p>
+      </section>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score-card player-score">
+          <span class="score-label">YOU</span>
+          <span class="score-value" id="player-score">0</span>
+        </div>
+        <div class="round-indicator">
+          <span class="round-label">ROUND</span>
+          <span class="round-value" id="round-number">01</span>
+        </div>
+        <div class="score-card computer-score">
+          <span class="score-label">COMPUTER</span>
+          <span class="score-value" id="computer-score">0</span>
+        </div>
+      </section>
+
+      <section class="matchup" aria-label="Camera match">
+        <article class="player-panel">
+          <div class="panel-heading">
+            <span class="contestant-name">YOU</span>
+            <span class="live-label" id="camera-indicator">CAMERA OFF</span>
+          </div>
+          <div class="camera-frame" id="camera-frame">
+            <video id="camera-video" autoplay muted playsinline aria-label="Your camera preview"></video>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="camera-symbol" aria-hidden="true"></span>
+              <span>YOUR CAMERA APPEARS HERE</span>
+            </div>
+            <span class="camera-corner corner-top-left"></span>
+            <span class="camera-corner corner-top-right"></span>
+            <span class="camera-corner corner-bottom-left"></span>
+            <span class="camera-corner corner-bottom-right"></span>
+          </div>
+          <div class="panel-footer">
+            <span class="choice-caption">YOUR MOVE</span>
+            <span class="choice-value" id="player-choice">WAITING</span>
+          </div>
+        </article>
+
+        <div class="versus" aria-hidden="true">VS</div>
+
+        <article class="opponent-panel">
+          <div class="panel-heading">
+            <span class="contestant-name">COMPUTER</span>
+            <span class="live-label">READY</span>
+          </div>
+          <div class="opponent-display" id="opponent-display">
+            <span class="opponent-orbit orbit-one"></span>
+            <span class="opponent-orbit orbit-two"></span>
+            <span class="opponent-core" aria-hidden="true">CPU</span>
+            <span class="opponent-choice" id="computer-choice">?</span>
+          </div>
+          <div class="panel-footer">
+            <span class="choice-caption">COMPUTER'S MOVE</span>
+            <span class="choice-value" id="computer-move">WAITING</span>
+          </div>
+        </article>
+      </section>
+
+      <div class="detection-status" aria-live="polite">
+        <span class="status-pulse" id="status-pulse"></span>
+        <span id="status-text">Enable your camera to start playing.</span>
+      </div>
+      <div class="hold-track" aria-hidden="true">
+        <span class="hold-progress" id="hold-progress"></span>
+      </div>
+      <p class="result-message" id="result-message" aria-live="polite">Ready when you are</p>
+
+      <section class="how-to-play" aria-label="How to play">
+        <p class="instruction">SHOW ONE GESTURE AND HOLD IT</p>
+        <div class="gesture-guide">
+          <span><b>ROCK</b> close fist</span>
+          <span><b>PAPER</b> open palm</span>
+          <span><b>SCISSORS</b> two fingers</span>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button class="primary-button" id="start-camera" type="button">ENABLE CAMERA</button>
+        <button class="secondary-button" id="stop-camera" type="button" disabled>STOP CAMERA</button>
+        <button class="secondary-button reset-button" id="reset-button" type="button">RESET SCORE</button>
+      </div>
+
+      <p class="privacy-note">Camera stays on this device. Gesture recognition runs locally in your browser.</p>
+      <footer>FIRST TO WIN IS JUST YOU VS. THE ODDS</footer>
+    </main>
+  </body>
+</html>
